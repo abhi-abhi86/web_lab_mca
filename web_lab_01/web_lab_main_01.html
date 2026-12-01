@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina Books — Online Bookstore & Readers' Sanctuary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="web_lab_01.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span>Free Express Delivery on orders above ₹999 • Use code <strong>READ20</strong> for 20% off</span>
+      <button class="announcement-link" id="openAuthFromBanner" type="button">Join Lumina Club →</button>
+    </div>
+  </div>
+
+  <!-- Sticky Header & Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-main">
+      <a href="#top" class="brand" aria-label="Lumina Books Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Lumina</strong>
+          <small>BOOKS</small>
+        </span>
+      </a>
+
+      <!-- Live Search Bar -->
+      <div class="search-wrapper">
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search by title, author, genre, or ISBN..."
+            autocomplete="off"
+            aria-label="Search books"
+          />
+          <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>&times;</button>
+        </div>
+        <div class="search-dropdown" id="searchDropdown" hidden></div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="wishlistToggle" aria-label="Open wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="cartToggle" aria-label="Open shopping cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="badge-count" id="cartCount">0</span>
+        </button>
+
+        <!-- Auth / User Account Area -->
+        <div class="auth-slot" id="authSlot">
+          <button type="button" class="btn btn-primary btn-sm" id="loginOpenBtn">Sign In</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Sub-navigation -->
+    <nav class="sub-nav" aria-label="Bookstore categories">
+      <div class="container sub-nav-inner" id="quickNavCategories">
+        <button type="button" class="sub-nav-link active" data-category="All">All Books</button>
+        <button type="button" class="sub-nav-link" data-category="Fiction">Fiction</button>
+        <button type="button" class="sub-nav-link" data-category="Sci-Fi & Fantasy">Sci-Fi &amp; Fantasy</button>
+        <button type="button" class="sub-nav-link" data-category="Self-Help">Self-Help</button>
+        <button type="button" class="sub-nav-link" data-category="Non-Fiction">History &amp; Non-Fiction</button>
+        <button type="button" class="sub-nav-link" data-category="Technology">Technology</button>
+        <button type="button" class="sub-nav-link" data-category="Classics">Classics</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Editorial Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Curated Independent Bookstore</span>
+          <h1>Discover stories that stay with you <em>long after the final page.</em></h1>
+          <p class="hero-lead">
+            Explore New York Times bestsellers, timeless literary classics, and essential computer science volumes—handpicked with verified reader reviews and instant format options.
+          </p>
+          <div class="hero-cta">
+            <a href="#catalog" class="btn btn-primary btn-lg">Browse Collection</a>
+            <button type="button" class="btn btn-outline btn-lg" id="heroAuthBtn">Create Reader Account</button>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <strong>50,000+</strong>
+              <span>Curated Titles</span>
+            </div>
+            <div>
+              <strong>4.9 / 5</strong>
+              <span>Reader Rating</span>
+            </div>
+            <div>
+              <strong>24h</strong>
+              <span>Express Dispatch</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Book of the Month Spotlight -->
+        <aside class="spotlight-card" id="heroSpotlight" aria-label="Book of the Month">
+          <!-- Populated dynamically by JS -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- Famous Bookstore Trust Strip -->
+    <section class="trust-strip" aria-label="Store highlights">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">✦</span>
+          <div>
+            <h3>Curated Editions</h3>
+            <p>Hardcover, paperback, and DRM-free eBooks</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">⚡</span>
+          <div>
+            <h3>Same-Day Dispatch</h3>
+            <p>Eco-friendly protective packaging nationwide</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">★</span>
+          <div>
+            <h3>Verified Reviews</h3>
+            <p>Honest ratings from our reader community</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon" aria-hidden="true">↺</span>
+          <div>
+            <h3>Easy 14-Day Returns</h3>
+            <p>Hassle-free exchanges on unread books</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Catalog Section -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag">Bestsellers &amp; Staff Picks</span>
+            <h2 id="catalogHeading">Featured Collection</h2>
+          </div>
+          <p class="result-meta" id="resultMeta">Showing 12 books</p>
+        </div>
+
+        <!-- Filter & Sort Controls -->
+        <div class="controls-bar">
+          <div class="filter-pills" id="categoryPills" role="tablist" aria-label="Filter by genre">
+            <button type="button" class="pill active" data-category="All">All</button>
+            <button type="button" class="pill" data-category="Fiction">Fiction</button>
+            <button type="button" class="pill" data-category="Sci-Fi & Fantasy">Sci-Fi &amp; Fantasy</button>
+            <button type="button" class="pill" data-category="Self-Help">Self-Help</button>
+            <button type="button" class="pill" data-category="Non-Fiction">Non-Fiction</button>
+            <button type="button" class="pill" data-category="Technology">Technology</button>
+            <button type="button" class="pill" data-category="Classics">Classics</button>
+          </div>
+
+          <div class="control-selects">
+            <label class="select-group">
+              <span>Format</span>
+              <select id="formatFilter">
+                <option value="All">All Formats</option>
+                <option value="Hardcover">Hardcover</option>
+                <option value="Paperback">Paperback</option>
+                <option value="eBook">eBook</option>
+              </select>
+            </label>
+
+            <label class="select-group">
+              <span>Sort by</span>
+              <select id="sortSelect">
+                <option value="featured">Featured</option>
+                <option value="rating">Highest Rated</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="newest">Newest Published</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Book Grid -->
+        <div class="book-grid" id="bookGrid" aria-live="polite">
+          <!-- Book cards rendered dynamically -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <h3>No matching books found</h3>
+          <p>Try adjusting your search keywords or clearing your category and format filters.</p>
+          <button type="button" class="btn btn-primary" id="resetFiltersBtn">Reset All Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Editorial Banner & Reading Club -->
+    <section class="club-banner">
+      <div class="container club-inner">
+        <div class="club-copy">
+          <span class="eyebrow light">Lumina Readers' Dispatch</span>
+          <h2>Get weekly staff picks &amp; an instant 10% welcome coupon</h2>
+          <p>Curated reading lists inspired by the world's finest bookshops—delivered every Sunday morning. Zero spam.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address" required aria-label="Email address" />
+          <button type="submit" class="btn btn-accent">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Lumina</strong>
+            <small>BOOKS</small>
+          </span>
+        </div>
+        <p>An independent online bookstore crafted for curious minds, literary enthusiasts, and lifelong learners.</p>
+      </div>
+
+      <div>
+        <h4>Shop Genres</h4>
+        <ul>
+          <li><a href="#catalog" data-footer-cat="Fiction">Contemporary Fiction</a></li>
+          <li><a href="#catalog" data-footer-cat="Sci-Fi & Fantasy">Sci-Fi &amp; Fantasy</a></li>
+          <li><a href="#catalog" data-footer-cat="Self-Help">Personal Growth</a></li>
+          <li><a href="#catalog" data-footer-cat="Technology">Tech &amp; Engineering</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Reader Account</h4>
+        <ul>
+          <li><button type="button" class="footer-link-btn" id="footerLoginBtn">Sign In / Register</button></li>
+          <li><button type="button" class="footer-link-btn" id="footerCartBtn">View Shopping Cart</button></li>
+          <li><button type="button" class="footer-link-btn" id="footerWishlistBtn">Saved Wishlist</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Promo Codes</h4>
+        <ul class="promo-list">
+          <li><code>READ20</code> — 20% off any order</li>
+          <li><code>WELCOME10</code> — 10% off welcome offer</li>
+          <li>Free shipping over ₹999</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Lumina Books. Built for Web Lab 01.</p>
+      <p>Book cover imagery via Open Library with offline art fallbacks.</p>
+    </div>
+  </footer>
+
+  <!-- Backdrop Overlay -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <!-- Shopping Cart Drawer -->
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping Cart" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Your Reading Bag (<span id="cartDrawerCount">0</span>)</h2>
+      <button type="button" class="close-btn" data-close-drawer="cartDrawer" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="shipping-progress" id="shippingProgress">
+      <!-- Dynamic free shipping progress bar -->
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Dynamic cart items -->
+    </div>
+
+    <div class="drawer-footer" id="cartFooter">
+      <form class="promo-form" id="promoForm">
+        <input type="text" id="promoInput" placeholder="Promo code (e.g. READ20)" aria-label="Promo code" />
+        <button type="submit" class="btn btn-outline btn-sm">Apply</button>
+      </form>
+      <p class="promo-status" id="promoStatus" hidden></p>
+
+      <div class="summary-rows">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">₹0</span>
+        </div>
+        <div class="summary-row discount-row" id="discountRow" hidden>
+          <span>Discount (<span id="discountCodeLabel"></span>)</span>
+          <span id="cartDiscount">-₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span id="cartShipping">Free</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <strong id="cartTotal">₹0</strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block" id="checkoutOpenBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <aside class="drawer" id="wishlistDrawer" aria-label="Saved Wishlist" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Saved Wishlist (<span id="wishlistDrawerCount">0</span>)</h2>
+      <button type="button" class="close-btn" data-close-drawer="wishlistDrawer" aria-label="Close wishlist">&times;</button>
+    </div>
+    <div class="drawer-body" id="wishlistItemsContainer">
+      <!-- Dynamic wishlist items -->
+    </div>
+  </aside>
+
+  <!-- Book Detail Modal -->
+  <div class="modal" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bookModalTitle" hidden>
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="close-btn modal-close" data-close-modal="bookModal" aria-label="Close book details">&times;</button>
+      <div class="book-detail-content" id="bookDetailContent">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Login & Registration Modal -->
+  <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalHeading" hidden>
+    <div class="modal-dialog modal-sm">
+      <button type="button" class="close-btn modal-close" data-close-modal="authModal" aria-label="Close authentication modal">&times;</button>
+
+      <div class="auth-header">
+        <span class="eyebrow">Lumina Readers Club</span>
+        <h2 id="authModalHeading">Welcome Back</h2>
+        <p id="authModalSubtext">Sign in to sync your cart, wishlist, and order history.</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="tabSignIn" role="tab" aria-selected="true">Sign In</button>
+        <button type="button" class="auth-tab" id="tabSignUp" role="tab" aria-selected="false">Create Account</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form class="auth-form" id="loginForm" novalidate>
+        <div class="form-field">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required autocomplete="email" />
+          <span class="field-error" id="loginEmailError"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="loginPassword">Password</label>
+          <div class="password-input-wrap">
+            <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password" />
+            <button type="button" class="toggle-pw" data-target="loginPassword" aria-label="Toggle password visibility">Show</button>
+          </div>
+          <span class="field-error" id="loginPasswordError"></span>
+        </div>
+
+        <div class="form-row-between">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe" checked />
+            <span>Remember me</span>
+          </label>
+          <button type="button" class="link-btn" id="fillDemoBtn">Fill Demo Account</button>
+        </div>
+
+        <p class="form-alert" id="loginAlert" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+
+        <div class="demo-hint">
+          Demo credentials: <code>reader@luminabooks.com</code> / <code>Reader@123</code>
+        </div>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form class="auth-form" id="registerForm" novalidate hidden>
+        <div class="form-field">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="e.g., Aarav Sharma" required autocomplete="name" />
+          <span class="field-error" id="regNameError"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" placeholder="you@example.com" required autocomplete="email" />
+          <span class="field-error" id="regEmailError"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="regPassword">Password</label>
+          <div class="password-input-wrap">
+            <input type="password" id="regPassword" placeholder="Min. 8 chars, uppercase & number" required autocomplete="new-password" />
+            <button type="button" class="toggle-pw" data-target="regPassword" aria-label="Toggle password visibility">Show</button>
+          </div>
+          <div class="strength-meter" aria-hidden="true">
+            <div class="strength-bar" id="strengthBar"></div>
+          </div>
+          <span class="strength-label" id="strengthLabel">Use 8+ characters with a mix of letters &amp; numbers</span>
+          <span class="field-error" id="regPasswordError"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="regConfirm">Confirm Password</label>
+          <input type="password" id="regConfirm" placeholder="Re-enter your password" required autocomplete="new-password" />
+          <span class="field-error" id="regConfirmError"></span>
+        </div>
+
+        <div class="form-field">
+          <label for="regGenre">Favorite Genre</label>
+          <select id="regGenre">
+            <option value="Fiction">Fiction</option>
+            <option value="Sci-Fi & Fantasy">Sci-Fi &amp; Fantasy</option>
+            <option value="Self-Help">Self-Help</option>
+            <option value="Non-Fiction">History &amp; Non-Fiction</option>
+            <option value="Technology">Technology</option>
+            <option value="Classics">Classics</option>
+          </select>
+        </div>
+
+        <p class="form-alert" id="registerAlert" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-block">Create Free Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- User Profile & Orders Modal -->
+  <div class="modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle" hidden>
+    <div class="modal-dialog modal-md">
+      <button type="button" class="close-btn modal-close" data-close-modal="accountModal" aria-label="Close account modal">&times;</button>
+      <div id="accountModalContent">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" hidden>
+    <div class="modal-dialog modal-md">
+      <button type="button" class="close-btn modal-close" data-close-modal="checkoutModal" aria-label="Close checkout">&times;</button>
+      <div id="checkoutContent">
+        <div id="checkoutFormView">
+          <div class="auth-header">
+            <span class="eyebrow">Secure Checkout</span>
+            <h2 id="checkoutTitle">Complete Your Order</h2>
+          </div>
+
+          <form id="checkoutForm" class="checkout-form" novalidate>
+            <div class="checkout-grid">
+              <div class="form-field">
+                <label for="shipName">Full Name</label>
+                <input type="text" id="shipName" required placeholder="Recipient name" />
+              </div>
+              <div class="form-field">
+                <label for="shipPhone">Phone Number</label>
+                <input type="tel" id="shipPhone" required placeholder="+91 98765 43210" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="shipAddress">Delivery Address</label>
+              <input type="text" id="shipAddress" required placeholder="House/Flat, Street, Area" />
+            </div>
+
+            <div class="checkout-grid">
+              <div class="form-field">
+                <label for="shipCity">City</label>
+                <input type="text" id="shipCity" required placeholder="Bengaluru" />
+              </div>
+              <div class="form-field">
+                <label for="shipPin">PIN / ZIP Code</label>
+                <input type="text" id="shipPin" required placeholder="560001" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>Payment Method</label>
+              <div class="payment-options">
+                <label class="payment-card">
+                  <input type="radio" name="paymentMethod" value="UPI" checked />
+                  <span>UPI / Instant Pay</span>
+                </label>
+                <label class="payment-card">
+                  <input type="radio" name="paymentMethod" value="Card" />
+                  <span>Credit / Debit Card</span>
+                </label>
+                <label class="payment-card">
+                  <input type="radio" name="paymentMethod" value="COD" />
+                  <span>Cash on Delivery</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="checkout-summary" id="checkoutSummary">
+              <!-- Populated dynamically -->
+            </div>
+
+            <p class="form-alert" id="checkoutAlert" hidden></p>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">Place Order</button>
+          </form>
+        </div>
+
+        <div id="checkoutSuccessView" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="web_lab01.js"></script>
+</body>
+</html>
